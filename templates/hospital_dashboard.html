@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appointment Manager - Professional Dashboard</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">🏥</div>
+                    <div class="logo-text">
+                        <h1>HealthCare Plus</h1>
+                        <p>Hospital Appointment Management System</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalPatients">0</span>
+                        <span class="stat-label">Patients</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalDoctors">0</span>
+                        <span class="stat-label">Doctors</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalAppointments">0</span>
+                        <span class="stat-label">Appointments</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="dashboard">📊 Dashboard</button>
+            <button class="tab-btn" data-tab="patients">👥 Patients</button>
+            <button class="tab-btn" data-tab="doctors">👨‍⚕️ Doctors</button>
+            <button class="tab-btn" data-tab="appointments">📅 Appointments</button>
+            <button class="tab-btn" data-tab="search">🔍 Search</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card welcome-card">
+                        <h2>Welcome to HealthCare Plus</h2>
+                        <p>Manage your hospital appointments efficiently with our modern management system.</p>
+                        <div class="quick-stats">
+                            <div class="quick-stat">
+                                <span class="quick-number" id="dashScheduled">0</span>
+                                <span class="quick-text">Scheduled Today</span>
+                            </div>
+                            <div class="quick-stat">
+                                <span class="quick-number" id="dashCancelled">0</span>
+                                <span class="quick-text">Cancelled</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card info-card">
+                        <h3>System Features</h3>
+                        <ul class="feature-list">
+                            <li>✅ Register and manage patients</li>
+                            <li>✅ Add doctors with specializations</li>
+                            <li>✅ Book and track appointments</li>
+                            <li>✅ Conflict detection & prevention</li>
+                            <li>✅ Appointment cancellation</li>
+                            <li>✅ Advanced search functionality</li>
+                        </ul>
+                    </div>
+
+                    <div class="dashboard-card recent-card">
+                        <h3>Recent Activity</h3>
+                        <div id="recentActivity" class="activity-list">
+                            <p class="empty-state">No recent activities</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patients Tab -->
+            <section id="patients" class="tab-content">
+                <div class="section-header">
+                    <h2>Patient Management</h2>
+                    <button class="btn btn-primary" id="togglePatientForm">+ Register New Patient</button>
+                </div>
+
+                <!-- Add Patient Form -->
+                <div id="patientFormContainer" class="form-container hidden">
+                    <div class="form-card">
+                        <h3>Register New Patient</h3>
+                        <form id="patientForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="patientName">Full Name *</label>
+                                <input type="text" id="patientName" placeholder="Enter patient name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAge">Age *</label>
+                                <input type="number" id="patientAge" min="1" max="150" placeholder="Enter age" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientGender">Gender *</label>
+                                <select id="patientGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientPhone">Phone Number *</label>
+                                <input type="tel" id="patientPhone" placeholder="Enter phone number" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">Register Patient</button>
+                                <button type="button" class="btn btn-secondary" id="cancelPatientForm">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Patients List -->
+                <div class="table-container">
+                    <h3>Registered Patients</h3>
+                    <div id="patientsTable" class="table-responsive">
+                        <p class="empty-state">No patients registered yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Doctors Tab -->
+            <section id="doctors" class="tab-content">
+                <div class="section-header">
+                    <h2>Doctor Management</h2>
+                    <button class="btn btn-primary" id="toggleDoctorForm">+ Add New Doctor</button>
+                </div>
+
+                <!-- Add Doctor Form -->
+                <div id="doctorFormContainer" class="form-container hidden">
+                    <div class="form-card">
+                        <h3>Add New Doctor</h3>
+                        <form id="doctorForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="doctorName">Full Name *</label>
+                                <input type="text" id="doctorName" placeholder="Enter doctor name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorSpec">Specialization *</label>
+                                <input type="text" id="doctorSpec" placeholder="e.g., Cardiology, Neurology" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorPhone">Phone Number *</label>
+                                <input type="tel" id="doctorPhone" placeholder="Enter phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorFee">Consultation Fee (₹) *</label>
+                                <input type="number" id="doctorFee" min="0" step="100" placeholder="Enter fee" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">Add Doctor</button>
+                                <button type="button" class="btn btn-secondary" id="cancelDoctorForm">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Doctors List -->
+                <div class="table-container">
+                    <h3>Registered Doctors</h3>
+                    <div id="doctorsTable" class="table-responsive">
+                        <p class="empty-state">No doctors added yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appointments Tab -->
+            <section id="appointments" class="tab-content">
+                <div class="section-header">
+                    <h2>Appointment Management</h2>
+                    <button class="btn btn-primary" id="toggleAppointmentForm">+ Book New Appointment</button>
+                </div>
+
+                <!-- Book Appointment Form -->
+                <div id="appointmentFormContainer" class="form-container hidden">
+                    <div class="form-card">
+                        <h3>Book New Appointment</h3>
+                        <form id="appointmentForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="apptPatient">Select Patient *</label>
+                                <select id="apptPatient" required>
+                                    <option value="">Choose a patient</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptDoctor">Select Doctor *</label>
+                                <select id="apptDoctor" required>
+                                    <option value="">Choose a doctor</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptDate">Appointment Date *</label>
+                                <input type="date" id="apptDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptTime">Appointment Time *</label>
+                                <input type="time" id="apptTime" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="apptReason">Reason for Visit *</label>
+                                <textarea id="apptReason" placeholder="Enter reason for appointment" rows="3" required></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">Book Appointment</button>
+                                <button type="button" class="btn btn-secondary" id="cancelAppointmentForm">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Appointments List -->
+                <div class="table-container">
+                    <h3>All Appointments</h3>
+                    <div id="appointmentsTable" class="table-responsive">
+                        <p class="empty-state">No appointments booked yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Tab -->
+            <section id="search" class="tab-content">
+                <div class="section-header">
+                    <h2>Search Patient Appointments</h2>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-card">
+                        <div class="form-group">
+                            <label for="searchPatient">Enter Patient Name</label>
+                            <div class="search-input-group">
+                                <input type="text" id="searchPatient" placeholder="Search by patient name...">
+                                <button class="btn btn-primary" id="searchBtn">🔍 Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="searchResults" class="table-container">
+                    <!-- Search results will appear here -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+   <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
